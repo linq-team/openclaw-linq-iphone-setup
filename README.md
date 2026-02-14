@@ -44,9 +44,6 @@ Create `~/.openclaw/.env`:
 # Required
 ANTHROPIC_API_KEY=sk-ant-api03-your-key-here
 
-# Required for Linq (iMessage)
-LINQ_API_TOKEN=your-linq-api-token
-
 # Optional: Voice note transcription
 OPENAI_API_KEY=sk-proj-your-key-here
 
@@ -55,51 +52,29 @@ KALSHI_API_KEY_ID=your-kalshi-api-key-uuid
 KALSHI_PRIVATE_KEY_PATH=/Users/yourname/.openclaw/kalshi_private_key.pem
 ```
 
-### 4. Configure Linq Channel
-
-Edit `~/.openclaw/openclaw.json`:
-
-```json
-{
-  "agents": {
-    "defaults": {
-      "model": {
-        "primary": "anthropic/claude-sonnet-4-5-20250929"
-      }
-    }
-  },
-  "channels": {
-    "linq": {
-      "enabled": true,
-      "apiToken": "your-linq-api-token",
-      "fromPhone": "+1XXXXXXXXXX",
-      "webhookUrl": "http://localhost:3100/webhook",
-      "webhookPath": "/webhook",
-      "webhookHost": "0.0.0.0",
-      "dmPolicy": "open"
-    }
-  },
-  "gateway": {
-    "mode": "local",
-    "bind": "loopback",
-    "auth": {
-      "mode": "token",
-      "token": "any-random-uuid-here"
-    }
-  }
-}
-```
-
-> **`fromPhone`** is the phone number associated with your Linq account. Get this from [linqapp.com](https://linqapp.com) after signing up.
-
-> **`dmPolicy: "open"`** means anyone can message your agent. Change to `"allowlist"` to restrict access.
-
-### 5. Build & Start
+### 4. Add Linq Channel (Interactive Wizard)
 
 ```bash
-cd ~/openclaw   # or wherever you cloned openclaw
-npm run build
-npx openclaw gateway run --verbose
+openclaw channels add --channel linq
+```
+
+The wizard will walk you through:
+- Entering your Linq API token (or using the `LINQ_API_TOKEN` env var)
+- Setting your Linq phone number
+- Configuring the webhook endpoint
+
+> **Tip:** You can also set `LINQ_API_TOKEN` in your `.env` file and the wizard will detect it automatically.
+
+### 5. Install Kalshi Skill (Optional)
+
+```bash
+npx clawhub install kalshi-trading
+```
+
+### 6. Start
+
+```bash
+openclaw gateway run
 ```
 
 You should see:
@@ -108,7 +83,7 @@ Gateway listening on http://localhost:3100
 Health: OK, Linq: ok
 ```
 
-### 6. Text Your Agent
+### 7. Text Your Agent
 
 Open iMessage on your iPhone and text the Linq phone number. You'll see real blue bubbles — it's native iMessage, not SMS.
 
