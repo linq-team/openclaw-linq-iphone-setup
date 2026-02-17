@@ -52,7 +52,13 @@ KALSHI_API_KEY_ID=your-kalshi-api-key-uuid
 KALSHI_PRIVATE_KEY_PATH=/Users/yourname/.openclaw/kalshi_private_key.pem
 ```
 
-### 4. Add Linq Channel (Interactive Wizard)
+### 4. Install the Linq Plugin
+
+```bash
+openclaw plugins install github:linq-team/openclaw-linq-plugin
+```
+
+### 5. Add Linq Channel (Interactive Wizard)
 
 ```bash
 openclaw channels add --channel linq
@@ -65,13 +71,13 @@ The wizard will walk you through:
 
 > **Tip:** You can also set `LINQ_API_TOKEN` in your `.env` file and the wizard will detect it automatically.
 
-### 5. Install Kalshi Skill (Optional)
+### 6. Install Kalshi Skill (Optional)
 
 ```bash
 npx clawhub install kalshi-trading
 ```
 
-### 6. Start
+### 7. Start
 
 ```bash
 openclaw gateway run
@@ -83,7 +89,7 @@ Gateway listening on http://localhost:3100
 Health: OK, Linq: ok
 ```
 
-### 7. Text Your Agent
+### 8. Text Your Agent
 
 Open iMessage on your iPhone and text the Linq phone number. You'll see real blue bubbles — it's native iMessage, not SMS.
 
@@ -183,8 +189,8 @@ Here's a complete `~/.openclaw/openclaw.json` with all features enabled:
       "enabled": true,
       "apiToken": "your-linq-api-token",
       "fromPhone": "+1XXXXXXXXXX",
-      "webhookUrl": "http://localhost:3100/webhook",
-      "webhookPath": "/webhook",
+      "webhookUrl": "http://localhost:3100/linq-webhook",
+      "webhookPath": "/linq-webhook",
       "webhookHost": "0.0.0.0",
       "dmPolicy": "open"
     }
@@ -265,7 +271,7 @@ No Mac Mini. No Apple ID. No SSH. Just an API key and a phone number.
 ## Links
 
 - [OpenClaw](https://github.com/openclaw/openclaw)
-- [Linq PR (#15755)](https://github.com/openclaw/openclaw/pull/15755)
+- [Linq Plugin](https://github.com/linq-team/openclaw-linq-plugin)
 - [Linq](https://linqapp.com)
 - [Kalshi](https://kalshi.com)
 - [Anthropic](https://console.anthropic.com)
